@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Other Fossils</title>
+<meta name="viewport" content="initial-scale=1.0, user-scalable=no" />
+
+<!--Load the chart libraries. Dimple is built on D3, and you need to also add D3-->
+<script charset="utf-8" src="https://d3js.org/d3.v4.min.js"></script>
+<script charset="utf-8" src="https://cdnjs.cloudflare.com/ajax/libs/dimple/2.3.0/dimple.latest.min.js"></script>
+    
+<style>
+        
+    #chartContainer {width: 840px; margin: auto; margin-top: 50px; }
+    #chartContainer p {margin-left: 60px; margin-bottom: 5px; margin-top: 0; padding: 0;}
+    #charttitle {font: bold 22px  Verdana, sans-serif;}
+        
+</style>
+</head>
+
+<body>
+
+<!--This is the div container for the chart-->
+
+<div id="chartContainer">
+    <p id="charttitle">Fossil Counts in Polygons With <i>Prototaxites</i></p>
+</div>
+
+
+
+<script>
+
+//The following statement loads the data from the CSV file, and then runs the function after the CSV is loaded. CityData is returned as an array containing the CSV data
+
+    // Paste here the github raw url of "CityData_WUP2018_top20.csv" data  
+      d3.csv("https://raw.githubusercontent.com/emery-grey/fossils_with_prototaxites_csv/refs/heads/main/Fossils%20with%20Prototaxites%20-%20Sheet1%20(2).csv", function(CityData) {
+            
+            console.log(CityData[1]);
+          
+            var svg = dimple.newSvg("#chartContainer", 840, 440); // The chart is an svg variable assigned to the chartcontainer div. It's width and height are also assigned here
+
+            var myChart = new dimple.chart(svg, CityData);  // Create the chart with CityData as the data input
+            myChart.setBounds(60, 15, 700, 300);            // Set the chart bounds within the svg container, top-left and bottom-right coords measured from top left
+
+            myChart.defaultColors = [
+                new dimple.color("#54aae3")
+            ];
+
+            var x = myChart.addCategoryAxis("x", "Fossil Type");  // Define the x axis. In this example it is a category axis
+
+            var y = myChart.addMeasureAxis("y", "Total Count"); // Define the y axis
+            y.title = "Total Count";
+
+            var s = myChart.addSeries(null, dimple.plot.bar); // Plot a bar chart of the data
+
+            myChart.draw(500); // Draw the chart. The number is the animation delay in miliseconds
+
+            svg.selectAll("path.domain").style("stroke", "#CCC"); // These statements change the chart gridlines to a lighter grey colour
+            svg.selectAll("g.tick line").style("stroke", "#CCC");
+
+      });
+
+
+</script>
+
+</body>
+</html>
